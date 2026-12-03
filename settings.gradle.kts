@@ -15,3 +15,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Fantom"
 include(":app")
+include(":noshorts")
