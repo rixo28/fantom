@@ -16,6 +16,8 @@ import java.net.URLEncoder
  */
 object YouTubeApi {
 
+    private const val BASE = "https://www.googleapis.com/youtube/v3"
+
     sealed class ApiException(message: String) : Exception(message) {
         class InvalidKey : ApiException("Clé API invalide ou restreinte. Vérifie-la dans Réglages.")
         class QuotaExceeded : ApiException("Quota API dépassé pour aujourd'hui. Réessaie demain.")
