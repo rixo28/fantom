@@ -1,0 +1,43 @@
+name: Build APKs
+
+# Compile les deux applications (Fantom et NoShorts) à chaque push,
+# et publie les APK en « artifacts » téléchargeables depuis l'onglet Actions.
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile les APK (debug)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Préparer le SDK Android
+        uses: android-actions/setup-android@v3
+
+      - name: Rendre gradlew exécutable
+        run: chmod +x gradlew
+
+      - name: Compiler Fantom et NoShorts
+        run: ./gradlew :app:assembleDebug :noshorts:assembleDebug --stacktrace
+
+      - name: Publier les APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: APKs-debug
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            noshorts/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
